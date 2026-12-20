@@ -14,7 +14,7 @@ spec:
       tty: true
 
     - name: gcloud
-      image: qa-framework:v1
+      image: asia-south1-docker.pkg.dev/auto-framework-project/qa-automation/qa-framework:v1
       command: ["cat"]
       tty: true
 '''
