@@ -14,7 +14,7 @@ spec:
       tty: true
 
     - name: gcloud
-      image: google-cloud-cli:stable
+      image: qa-framework:v1
       command: ["cat"]
       tty: true
 '''
@@ -25,7 +25,7 @@ spec:
         PROJECT_ID = 'auto-framework-project'
         REGION = 'asia-south1'
         CLUSTER_NAME = 'qa-gke-cluster'
-        IMAGE_REPO = 'asia-south1-docker.pkg.dev/qa-automation/enterprise-automation'
+        IMAGE_REPO = 'asia-south1-docker.pkg.dev/auto-framework-project/qa-automation'
         APP_NAME = 'enterprise-automation'
     }
 
