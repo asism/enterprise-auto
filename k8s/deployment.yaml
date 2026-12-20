@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: enterprise-automation
+  name: enterprise-auto
   namespace: default
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: enterprise-automation
+      app: enterprise-auto
   template:
     metadata:
       labels:
-        app: enterprise-automation
+        app: enterprise-auto
     spec:
       containers:
-        - name: enterprise-automation
+        - name: enterprise-auto
           image: IMAGE_PLACEHOLDER
           ports:
             - containerPort: 8080

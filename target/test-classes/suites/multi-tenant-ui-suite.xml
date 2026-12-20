@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Multi-Tenant UI Suite" parallel="tests" thread-count="2" verbose="1">
+    <listeners>
+        <listener class-name="com.example.framework.listeners.FrameworkListener" />
+        <listener class-name="com.example.framework.listeners.RetryAnnotationTransformer" />
+    </listeners>
+    <test name="Tenant Alpha UI">
+        <parameter name="tenant.id" value="tenant-alpha" />
+        <parameter name="tenant.ui.base.url" value="https://www.saucedemo.com" />
+        <classes><class name="com.example.tests.ui.LoginTest" /></classes>
+    </test>
+    <test name="Tenant Beta UI">
+        <parameter name="tenant.id" value="tenant-beta" />
+        <parameter name="tenant.ui.base.url" value="https://www.saucedemo.com" />
+        <classes><class name="com.example.tests.ui.LoginTest" /></classes>
+    </test>
+</suite>

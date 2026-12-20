@@ -1,0 +1,11 @@
+<suite name="Integration Suite" parallel="tests" thread-count="3" verbose="1">
+    <listeners>
+        <listener class-name="com.example.framework.listeners.FrameworkListener" />
+        <listener class-name="com.example.framework.listeners.RetryAnnotationTransformer" />
+    </listeners>
+    <test name="Integration Tests">
+        <classes>
+            <class name="com.example.tests.integration.ApiToUiJourneyTest" />
+        </classes>
+    </test>
+</suite>
