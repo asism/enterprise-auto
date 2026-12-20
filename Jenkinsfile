@@ -6,7 +6,7 @@ pipeline {
 apiVersion: v1
 kind: Pod
 spec:
-  serviceAccountName: jenkins-gsa
+  serviceAccountName: jenkins-ci-cd
   containers:
     - name: maven
       image: maven:3.9.9-eclipse-temurin-17
@@ -14,7 +14,7 @@ spec:
       tty: true
 
     - name: gcloud
-      image: asia-south1-docker.pkg.dev/auto-framework-project/qa-automation/qa-framework:v2
+      image: gcr.io/google.com/cloudsdktool/google-cloud-cli:stable
       command: ["cat"]
       tty: true
 '''
@@ -25,7 +25,7 @@ spec:
         PROJECT_ID = 'auto-framework-project'
         REGION = 'asia-south1'
         CLUSTER_NAME = 'qa-gke-cluster'
-        IMAGE_REPO = 'asia-south1-docker.pkg.dev/auto-framework-project/qa-automation/'
+        IMAGE_REPO = 'asia-south1-docker.pkg.dev/auto-framework-project/qa-automation'
         APP_NAME = 'enterprise-auto'
     }
 
@@ -34,6 +34,19 @@ spec:
         stage('Checkout') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Verify GCP Authentication') {
+            steps {
+                container('gcloud') {
+                    sh '''
+                        gcloud auth list
+                        gcloud config set project $PROJECT_ID
+                        gcloud auth print-access-token > /dev/null
+                        echo "GCP authentication successful"
+                    '''
+                }
             }
         }
 
@@ -56,15 +69,11 @@ spec:
         stage('Build and Push Docker Image') {
             steps {
                 container('gcloud') {
-                    script {
-                        sh '''
-                            gcloud config set project $PROJECT_ID
-
-                            gcloud builds submit \
-                              --tag $IMAGE_REPO/$APP_NAME:$BUILD_NUMBER \
-                              .
-                        '''
-                    }
+                    sh '''
+                        gcloud builds submit \
+                          --tag $IMAGE_REPO/$APP_NAME:$BUILD_NUMBER \
+                          .
+                    '''
                 }
             }
         }
@@ -110,11 +119,9 @@ spec:
         success {
             echo 'CI/CD pipeline completed successfully!'
         }
-
         failure {
             echo 'CI/CD pipeline failed. Check Jenkins console logs.'
         }
-
         always {
             echo 'Pipeline execution completed.'
         }
