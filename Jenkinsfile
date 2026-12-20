@@ -14,7 +14,7 @@ spec:
       tty: true
 
     - name: gcloud
-      image: asia-south1-docker.pkg.dev/auto-framework-project/qa-automation/qa-framework:v1
+      image: asia-south1-docker.pkg.dev/auto-framework-project/qa-automation/qa-framework:v2
       command: ["cat"]
       tty: true
 '''
@@ -25,8 +25,8 @@ spec:
         PROJECT_ID = 'auto-framework-project'
         REGION = 'asia-south1'
         CLUSTER_NAME = 'qa-gke-cluster'
-        IMAGE_REPO = 'asia-south1-docker.pkg.dev/auto-framework-project/qa-automation'
-        APP_NAME = 'enterprise-automation'
+        IMAGE_REPO = 'asia-south1-docker.pkg.dev/auto-framework-project/qa-automation/'
+        APP_NAME = 'enterprise-auto'
     }
 
     stages {
