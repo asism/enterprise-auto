@@ -1,0 +1,11 @@
+<suite name="Database Test Data Suite" parallel="tests" thread-count="2" verbose="1">
+    <listeners>
+        <listener class-name="com.example.framework.listeners.FrameworkListener" />
+        <listener class-name="com.example.framework.listeners.RetryAnnotationTransformer" />
+    </listeners>
+    <test name="Database-backed UI Tests">
+        <classes>
+            <class name="com.example.tests.ui.DatabaseBackedLoginTest" />
+        </classes>
+    </test>
+</suite>

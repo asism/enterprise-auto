@@ -1,0 +1,37 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Multi-Tenant API Suite" parallel="tests" thread-count="2" verbose="1">
+    <listeners>
+        <listener class-name="com.example.framework.listeners.FrameworkListener" />
+        <listener class-name="com.example.framework.listeners.RetryAnnotationTransformer" />
+    </listeners>
+
+    <!-- Each <test> represents one tenant. Replace demo URLs and IDs with your tenant values. -->
+    <test name="Tenant Alpha">
+        <parameter name="tenant.id" value="tenant-alpha" />
+        <parameter name="tenant.name" value="Tenant Alpha" />
+        <parameter name="tenant.api.base.url" value="https://jsonplaceholder.typicode.com" />
+        <parameter name="tenant.ui.base.url" value="https://www.saucedemo.com" />
+        <parameter name="tenant.header.name" value="X-Tenant-ID" />
+        <!-- Optional tenant-specific OAuth settings. Use env:VAR for secrets. -->
+        <!-- <parameter name="tenant.oauth.token.url" value="https://idp-alpha.example.com/oauth2/token" /> -->
+        <!-- <parameter name="tenant.oauth.client.id" value="env:ALPHA_OAUTH_CLIENT_ID" /> -->
+        <!-- <parameter name="tenant.oauth.client.secret" value="env:ALPHA_OAUTH_CLIENT_SECRET" /> -->
+        <classes>
+            <class name="com.example.tests.api.PostApiTest" />
+        </classes>
+    </test>
+
+    <test name="Tenant Beta">
+        <parameter name="tenant.id" value="tenant-beta" />
+        <parameter name="tenant.name" value="Tenant Beta" />
+        <parameter name="tenant.api.base.url" value="https://jsonplaceholder.typicode.com" />
+        <parameter name="tenant.ui.base.url" value="https://www.saucedemo.com" />
+        <parameter name="tenant.header.name" value="X-Tenant-ID" />
+        <!-- <parameter name="tenant.oauth.token.url" value="https://idp-beta.example.com/oauth2/token" /> -->
+        <!-- <parameter name="tenant.oauth.client.id" value="env:BETA_OAUTH_CLIENT_ID" /> -->
+        <!-- <parameter name="tenant.oauth.client.secret" value="env:BETA_OAUTH_CLIENT_SECRET" /> -->
+        <classes>
+            <class name="com.example.tests.api.PostApiTest" />
+        </classes>
+    </test>
+</suite>

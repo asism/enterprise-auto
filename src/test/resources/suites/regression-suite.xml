@@ -1,0 +1,16 @@
+<suite name="Regression Suite" parallel="tests" thread-count="3" verbose="1">
+    <listeners>
+        <listener class-name="com.example.framework.listeners.FrameworkListener" />
+        <listener class-name="com.example.framework.listeners.RetryAnnotationTransformer" />
+    </listeners>
+    <test name="Regression Tests">
+        <groups>
+            <run>
+                <include name="regression" />
+            </run>
+        </groups>
+        <packages>
+            <package name="com.example.tests" />
+        </packages>
+    </test>
+</suite>

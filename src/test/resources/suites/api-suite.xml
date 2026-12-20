@@ -1,0 +1,11 @@
+<suite name="API Suite" parallel="tests" thread-count="3" verbose="1">
+    <listeners>
+        <listener class-name="com.example.framework.listeners.FrameworkListener" />
+        <listener class-name="com.example.framework.listeners.RetryAnnotationTransformer" />
+    </listeners>
+    <test name="API Tests">
+        <classes>
+            <class name="com.example.tests.api.PostApiTest" />
+        </classes>
+    </test>
+</suite>

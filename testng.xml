@@ -1,0 +1,36 @@
+<suite name="Enterprise Automation Suite" parallel="tests" thread-count="3" verbose="1">
+    <listeners>
+        <listener class-name="com.example.framework.listeners.FrameworkListener" />
+        <listener class-name="com.example.framework.listeners.RetryAnnotationTransformer" />
+    </listeners>
+    <test name="UI Tests">
+        <groups>
+            <run>
+                <include name="ui" />
+            </run>
+        </groups>
+        <classes>
+            <class name="com.example.tests.ui.LoginTest" />
+        </classes>
+    </test>
+    <test name="API Tests">
+        <groups>
+            <run>
+                <include name="api" />
+            </run>
+        </groups>
+        <classes>
+            <class name="com.example.tests.api.PostApiTest" />
+        </classes>
+    </test>
+    <test name="Integration Tests">
+        <groups>
+            <run>
+                <include name="integration" />
+            </run>
+        </groups>
+        <classes>
+            <class name="com.example.tests.integration.ApiToUiJourneyTest" />
+        </classes>
+    </test>
+</suite>
