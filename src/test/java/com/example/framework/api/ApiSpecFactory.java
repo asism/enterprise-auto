@@ -1,6 +1,6 @@
 package com.example.framework.api;
 
-import com.example.framework.config.;
+import com.example.framework.config.*;
 import com.example.framework.context.TenantContext;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
