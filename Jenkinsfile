@@ -6,7 +6,7 @@ pipeline {
 apiVersion: v1
 kind: Pod
 spec:
-  serviceAccountName: jenkins-ci-cd
+  serviceAccountName: jenkins-gsa
   containers:
     - name: maven
       image: maven:3.9.9-eclipse-temurin-17
