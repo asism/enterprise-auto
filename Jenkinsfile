@@ -12,15 +12,6 @@ spec:
       image: maven:3.9.9-eclipse-temurin-17
       command: ["cat"]
       tty: true
-      resources:
-      requests:
-      cpu: "1"
-      memory: "2Gi"
-      ephemeral-storage: "5Gi"
-       limits:
-       cpu: "2"
-       memory: "4Gi"
-       ephemeral-storage: "5Gi"
     - name: gcloud
       image: gcr.io/google.com/cloudsdktool/google-cloud-cli:stable
       command: ["cat"]
