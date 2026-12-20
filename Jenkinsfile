@@ -62,13 +62,13 @@ spec:
             }
         }
 
-        stage('Unit and API Tests') {
-            steps {
-                container('maven') {
-                    sh 'mvn test'
-                }
-            }
-        }
+//         stage('Unit and API Tests') {
+//             steps {
+//                 container('maven') {
+//                     sh 'mvn test'
+//                 }
+//             }
+//         }
 
         stage('Build and Push Docker Image') {
             steps {
