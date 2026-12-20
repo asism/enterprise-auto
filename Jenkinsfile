@@ -9,19 +9,9 @@ spec:
   serviceAccountName: jenkins-ci-cd
   containers:
     - name: maven
-          image: maven:3.9.9-eclipse-temurin-17
-          command: ["cat"]
-          tty: true
-
-          resources:
-            requests:
-              cpu: "500m"
-              memory: "1Gi"
-              ephemeral-storage: "2Gi"
-            limits:
-              cpu: "2"
-              memory: "3Gi"
-              ephemeral-storage: "6Gi"
+      image: maven:3.9.9-eclipse-temurin-17
+      command: ["cat"]
+      tty: true
     - name: gcloud
       image: gcr.io/google.com/cloudsdktool/google-cloud-cli:stable
       command: ["cat"]
